@@ -20,8 +20,8 @@ export default function Header() {
             name: "Availability",
             path: "/availability",
             dropdown: [
-                { name: "Home Insurance", path: "/homeInsurance" },
-                { name: "Commercial Insurance", path: "/commercialInsurance" },
+                { name: "Castaway", path: "/availability" },
+                { name: "Unit Seven", path: "/availability" },
             ],
         },
         { name: "Locations", path: "/location" },
