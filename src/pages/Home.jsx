@@ -2,19 +2,48 @@ import Button from "../components/PrimaryBtn";
 
 
 const topImages = [
-    "/assets/1.jpg",
-    "/assets/2.jpg",
-    "/assets/3.jpg",
-    "/assets/4.jpg",
-    "/assets/5.jpg",
+    "/assets/property-1-1.png",
+    "/assets/property-1-2.png",
+    "/assets/property-1-3.png",
+    "/assets/property-1-4.png",
+    "/assets/property-1-5.png",
+    "/assets/property-1-6.png",
+    "/assets/property-1-7.png",
+    "/assets/property-1-8.png",
+    "/assets/property-1-9.png",
+    "/assets/property-1-10.png",
+    "/assets/property-1-11.png",
+    "/assets/property-1-12.png",
+    "/assets/property-1-13.png",
+    "/assets/property-1-14.png",
+    "/assets/property-1-15.png",
+    "/assets/property-1-16.png",
+    "/assets/property-1-17.png",
+    "/assets/property-1-18.png",
+    "/assets/property-1-19.png",
+    "/assets/property-1-20.png",
+    "/assets/property-1-21.png",
 ];
 
 const bottomImages = [
-    "/assets/6.jpg",
-    "/assets/7.jpg",
-    "/assets/8.jpg",
-    "/assets/9.jpg",
-    "/assets/10.png",
+    "/assets/property-2-1.png",
+    "/assets/property-2-2.png",
+    "/assets/property-2-3.png",
+    "/assets/property-2-4.png",
+    "/assets/property-2-5.png",
+    "/assets/property-2-6.png",
+    "/assets/property-2-7.png",
+    "/assets/property-2-8.png",
+    "/assets/property-2-9.png",
+    "/assets/property-2-10.png",
+    "/assets/property-2-11.png",
+    "/assets/property-2-12.png",
+    "/assets/property-2-13.png",
+    "/assets/property-2-14.png",
+    "/assets/property-2-15.png",
+    "/assets/property-2-16.png",
+    "/assets/property-2-17.png",
+    "/assets/property-2-18.png",
 ];
 
 export default function Home() {
@@ -37,12 +66,14 @@ export default function Home() {
                         </h1>
                     </div>
                     <div className="mt-2 md:mt-10 lg:mt-32">
-                        <p className="text-gray-500 text-sm md:text-base max-w-md mb-5 leading-relaxed">
-                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus,
-                            luctus nec ullamcorper mattis.
+                        <p className="text-gray-500 text-sm md:text-base max-w-md leading-relaxed">
+                            Luxury Waterfront Stays in Key Largo– Book Direct & Save”
+                        </p>
+                        <p className="italic text-gray-500 text-sm md:text-base max-w-md mb-5 leading-relaxed">
+                            “Private Boat + Waterfront Villa Experience”
                         </p>
 
-                        <Button text="Learn More" />
+                        <Button className="w-46" to="/availability" text="Check Availability" />
                     </div>
                 </div>
 
