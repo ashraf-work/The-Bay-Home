@@ -29,12 +29,14 @@ import Price from "./pages/Price";
 import Availability from "./pages/Availability";
 import Dates from "./pages/steps/Dates";
 import AddOns from "./pages/steps/AddOns";
+import Steps from "./components/text"
+import Services from "./pages/Services"
 import Details from "./pages/steps/Details";
 
 
 function App() {
   const location = useLocation();
-  const noLayoutRoutes = ["/dates", "/addOns", "/details"];
+  const noLayoutRoutes = ["/dates", "/addOns", "/details", "/steps"];
   const hideLayout = noLayoutRoutes.includes(location.pathname);
 
   return (
@@ -58,12 +60,14 @@ function App() {
                 <Route path="/property" element={<Property />} />
                 <Route path="/location" element={<Location />} />
                 <Route path="/gallery" element={<Gallery />} />
-                <Route path="/Price" element={<Price />} />
-                <Route path="/availability" element={<Availability />} />
+                <Route path="/rate" element={<Price />} />
+                <Route path="/avaibility" element={<Availability />} />
                 <Route path="/dates" element={<Dates />} />
-                <Route path="/addOns" element={<AddOns />} />
                 <Route path="/details" element={<Details />} />
+                <Route path="/addOns" element={<AddOns />} />
+                <Route path="/steps" element={<Steps />} />
                 <Route path="/contact" element={<Contact />} />
+                <Route path="/service" element={<Services />} />
               </Route>
             </Routes>
           </AnimatePresence>

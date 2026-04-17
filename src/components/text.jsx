@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useState } from "react";
 
 // ─── Shared Data ────────────────────────────────────────────────────────────
@@ -9,7 +10,7 @@ const PROPERTY = {
   fees: 250,
 };
 
-const ADDONS = [
+export const ADDONS = [
   {
     id: "fishing",
     title: "Inshore or offshore Fishing 26' Yellow fin Hybrid",
@@ -31,7 +32,7 @@ const ADDONS = [
   },
 ];
 
-const COUNTRIES = [
+export const COUNTRIES = [
   "Pakistan",
   "United States",
   "United Kingdom",
@@ -51,7 +52,7 @@ const COUNTRIES = [
   "Mexico",
 ];
 
-const COUNTRY_CODES = {
+ export const COUNTRY_CODES = {
   Pakistan: { code: "+92", flag: "🇵🇰" },
   "United States": { code: "+1", flag: "🇺🇸" },
   "United Kingdom": { code: "+44", flag: "🇬🇧" },
@@ -72,10 +73,10 @@ const COUNTRY_CODES = {
 };
 
 // ─── Utility ────────────────────────────────────────────────────────────────
-function fmt(n) {
+export function fmt(n) {
   return `$ ${n.toLocaleString("en-US", { minimumFractionDigits: 2 })}`;
 }
-function fmtDate(d) {
+export function fmtDate(d) {
   if (!d) return "";
   return d.toLocaleDateString("en-US", {
     month: "numeric",
@@ -83,12 +84,12 @@ function fmtDate(d) {
     year: "numeric",
   });
 }
-function addDays(date, days) {
+export function addDays(date, days) {
   const d = new Date(date);
   d.setDate(d.getDate() + days);
   return d;
 }
-function formatShort(d) {
+export function formatShort(d) {
   if (!d) return "";
   return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
 }
@@ -96,7 +97,7 @@ function formatShort(d) {
 // ─── Stepper ────────────────────────────────────────────────────────────────
 const STEPS = ["Dates", "Add-ons", "Contact", "Payment"];
 
-function Stepper({ current }) {
+export function Stepper({ current }) {
   return (
     <nav className="flex items-center gap-1 text-sm font-medium mb-8">
       {STEPS.map((s, i) => {
@@ -138,7 +139,7 @@ function Stepper({ current }) {
 }
 
 // ─── Reservation Summary Sidebar ────────────────────────────────────────────
-function ReservationSummary({
+export function ReservationSummary({
   checkin,
   checkout,
   guests,
@@ -369,7 +370,7 @@ function ReservationSummary({
 }
 
 // ─── Mini Date Picker ────────────────────────────────────────────────────────
-function DatePicker({ label, value, onChange, minDate }) {
+export function DatePicker({ label, value, onChange, minDate }) {
   const [open, setOpen] = useState(false);
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -1178,7 +1179,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-white font-sans">
       {/* Top Nav */}
-      <header className="border-b border-gray-200 px-8 py-3 flex items-center justify-end gap-3">
+      {/* <header className="border-b border-gray-200 px-8 py-3 flex items-center justify-end gap-3">
         <button className="flex items-center gap-1 text-sm text-gray-600 border border-gray-300 rounded-lg px-3 py-1.5 hover:bg-gray-50 transition">
           USD - $
           <svg
@@ -1211,9 +1212,14 @@ export default function App() {
             />
           </svg>
         </button>
-      </header>
+      </header> */}
+        <div className="bg-white shadow-sm py-4 flex justify-center">
+          <Link to="/">
+            <img src="assets/logo.png" alt="logo" />
+          </Link>
+        </div>
 
-      <main className="max-w-5xl mx-auto px-8 pt-8 pb-28">
+      <main className="max-w-6xl mx-auto px-8 pt-8 pb-28">
         {step === 0 && (
           <DatesPage data={data} setData={setData} onNext={() => setStep(1)} />
         )}

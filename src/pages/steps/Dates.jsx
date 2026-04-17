@@ -7,146 +7,128 @@ import DatePicker from "../../components/DatePicker";
 import Button from "../../components/PrimaryBtn";
 import GuestSelector from "../../components/GuestSelector";
 
-
 export default function Dates() {
-    const [showPicker, setShowPicker] = useState(false);
-    const [editMode, setEditMode] = useState(false);
-    const { dates } = useBooking();
-    const [checkIn, setCheckIn] = useState("2026-04-16");
-    const [checkOut, setCheckOut] = useState("2026-05-16");
+  const [showPicker, setShowPicker] = useState(false);
+  const [editMode, setEditMode] = useState(false);
+  const { dates } = useBooking();
+  const [checkIn, setCheckIn] = useState("2026-04-16");
+  const [checkOut, setCheckOut] = useState("2026-05-16");
 
-    return (
+  return (
+    <>
+      <div className="flex flex-col overflow-y-auto mb-28">
+        <div className="bg-white shadow-sm py-4 flex justify-center">
+          <Link to="/">
+            <img src="assets/logo.png" alt="logo" />
+          </Link>
+        </div>
 
-        <>
-            <div className="flex flex-col overflow-y-auto mb-28">
+        <div className="flex justify-center gap-3 mt-12">
+          <button className="px-4 py-1 bg-(--primary-color) text-white rounded-md text-md font-medium">
+            Dates
+          </button>
+          <button className="px-4 py-1 bg-gray-200 text-gray-500 rounded-md text-sm">
+            Add-ons
+          </button>
+          <button className="px-4 py-1 bg-gray-200 text-gray-500 rounded-md text-sm">
+            Contact
+          </button>
+          <button className="px-4 py-1 bg-gray-200 text-gray-500 rounded-md text-sm">
+            Payment
+          </button>
+        </div>
 
-                <div className="bg-white shadow-sm py-4 flex justify-center">
-                    <Link to="/">
-                        <img src="assets/logo.png" alt="logo" />
-                    </Link>
+        <div className="text-center mt-12">
+          <h2 className="text-3xl font-bold">Dates</h2>
+        </div>
+
+        {/* MAIN CONTENT */}
+        <div className="max-w-6xl mx-auto w-full px-6 mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* LEFT SIDE */}
+          <div className="lg:col-span-2 space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="border border-gray-300 rounded-md px-3 py-1 bg-white">
+                <label className="text-xs text-gray-500">Check-in</label>
+                <p className="font-bold">{dates.checkIn || "--"}</p>
+              </div>
+
+              <div className="border border-gray-300 rounded-md px-3 py-1 bg-white flex items-center justify-between">
+                <div className="w-full">
+                  <label className="text-xs text-gray-500">Check-out</label>
+                  <p className="font-bold">{dates.checkOut || "--"}</p>
                 </div>
 
-                <div className="flex justify-center gap-3 mt-12">
-                    <button className="px-4 py-1 bg-(--primary-color) text-white rounded-md text-md font-medium">
-                        Dates
-                    </button>
-                    <button className="px-4 py-1 bg-gray-200 text-gray-500 rounded-md text-sm">
-                        Add-ons
-                    </button>
-                    <button className="px-4 py-1 bg-gray-200 text-gray-500 rounded-md text-sm">
-                        Contact
-                    </button>
-                    <button className="px-4 py-1 bg-gray-200 text-gray-500 rounded-md text-sm">
-                        Payment
-                    </button>
-                </div>
+                <Pencil
+                  size={16}
+                  className="text-gray-400 cursor-pointer"
+                  onClick={() => setShowPicker(true)}
+                />
+              </div>
+              <GuestSelector />
+            </div>
+            {showPicker && <DatePicker setShowPicker={setShowPicker} />}
+          </div>
 
-                <div className="text-center mt-12">
-                    <h2 className="text-3xl font-bold">Dates</h2>
-                </div>
+          {/* RIGHT SIDE - SUMMARY */}
+          <div className="border border-gray-300 rounded-lg p-5 shadow-sm space-y-4">
+            <h3 className="text-lg font-bold">Reservation Summary</h3>
 
-                {/* MAIN CONTENT */}
-                <div className="max-w-6xl mx-auto w-full px-6 mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <hr className="border-gray-300" />
 
-                    {/* LEFT SIDE */}
-                    <div className="lg:col-span-2 space-y-4">
+            <div className="flex items-center justify-between gap-3 py-2">
+              <div className="flex items-center gap-3">
+                <img
+                  src="/assets/g-1.jpg"
+                  alt="room"
+                  className="w-14 h-14 rounded object-cover"
+                />
+                <p className="text-sm text-gray-600 font-medium">
+                  Blue Origin Farms
+                </p>
+              </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-
-                            <div className="border border-gray-300 rounded-md px-3 py-1 bg-white">
-                                <label className="text-xs text-gray-500">Check-in</label>
-                                <p className="font-bold">
-                                    {dates.checkIn || "--"}
-                                </p>
-
-                            </div>
-
-                            <div className="border border-gray-300 rounded-md px-3 py-1 bg-white flex items-center justify-between">
-                                <div className="w-full">
-                                    <label className="text-xs text-gray-500">Check-out</label>
-                                    <p className="font-bold">
-                                        {dates.checkOut || "--"}
-                                    </p>
-                                </div>
-
-                                <Pencil
-                                    size={16}
-                                    className="text-gray-400 cursor-pointer"
-                                    onClick={() => setShowPicker(true)}
-                                />
-                            </div>
-                            <GuestSelector />
-                        </div>
-                        {showPicker && (
-                            <DatePicker setShowPicker={setShowPicker} />
-                        )}
-                    </div>
-
-                    {/* RIGHT SIDE - SUMMARY */}
-                    <div className="border border-gray-300 rounded-lg p-5 shadow-sm space-y-4">
-
-                        <h3 className="text-lg font-bold">
-                            Reservation Summary
-                        </h3>
-
-                        <hr className="border-gray-300" />
-
-                        <div className="flex items-center justify-between gap-3 py-2">
-                            <div className="flex items-center gap-3">
-                                <img
-                                    src="/assets/g-1.jpg"
-                                    alt="room"
-                                    className="w-14 h-14 rounded object-cover"
-                                />
-                                <p className="text-sm text-gray-600 font-medium">
-                                    Blue Origin Farms
-                                </p>
-                            </div>
-
-                            <button className="text-xs text-gray-600 border px-3 py-1.5 rounded hover:bg-gray-100">
-                                More Detail
-                            </button>
-                        </div>
-
-                        <hr className="border-gray-300" />
-
-                        <input
-                            type="text"
-                            placeholder="Add a promo code"
-                            className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm outline-none "
-                        />
-
-                        <div className="text-sm space-y-3 pt-2">
-                            <div className="flex justify-between font-medium">
-                                <span>Rental</span>
-                                <span>$0.00</span>
-                            </div>
-
-                            <div className="flex justify-between font-medium">
-                                <span>Fees</span>
-                                <span>$0.00</span>
-                            </div>
-
-                            <hr className="border-gray-300" />
-
-                            <div className="flex justify-between text-lg font-bold">
-                                <span>Total</span>
-                                <span>$0.00</span>
-                            </div>
-
-                            <p className="text-xs text-gray-500">
-                                Tax included
-                            </p>
-                        </div>
-                    </div>
-                </div>
+              <button className="text-xs text-gray-600 border px-3 py-1.5 rounded hover:bg-gray-100">
+                More Detail
+              </button>
             </div>
 
-            <div className="fixed bottom-0 left-0 w-full border-t bg-white border-gray-300 shadow-[0_-10px_20px_rgba(0,0,0,0.1)] p-4 z-50">
-                <div className="max-w-6xl w-full mx-auto flex justify-end">
-                    <Button to="/addOns" text="Continue" />
-                </div>
+            <hr className="border-gray-300" />
+
+            <input
+              type="text"
+              placeholder="Add a promo code"
+              className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm outline-none "
+            />
+
+            <div className="text-sm space-y-3 pt-2">
+              <div className="flex justify-between font-medium">
+                <span>Rental</span>
+                <span>$0.00</span>
+              </div>
+
+              <div className="flex justify-between font-medium">
+                <span>Fees</span>
+                <span>$0.00</span>
+              </div>
+
+              <hr className="border-gray-300" />
+
+              <div className="flex justify-between text-lg font-bold">
+                <span>Total</span>
+                <span>$0.00</span>
+              </div>
+
+              <p className="text-xs text-gray-500">Tax included</p>
             </div>
-        </>
-    );
+          </div>
+        </div>
+      </div>
+
+      <div className="fixed bottom-0 left-0 w-full border-t bg-white border-gray-300 shadow-[0_-10px_20px_rgba(0,0,0,0.1)] p-4 z-50">
+        <div className="max-w-6xl w-full mx-auto flex justify-end">
+          <Button to="/details" text="Continue" />
+        </div>
+      </div>
+    </>
+  );
 }

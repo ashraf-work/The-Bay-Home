@@ -1,164 +1,168 @@
-import { useState } from "react";
-import { Plus } from "lucide-react";
-import { Link } from "react-router-dom";
+import { ADDONS } from "../../data/addons";
 import { useBooking } from "../../Context/BookingContext";
-
-import Button from "../../components/PrimaryBtn";
-
+import { useNavigate } from "react-router-dom";
 
 export default function AddOns() {
+  const { data, setData } = useBooking();
+  const navigate = useNavigate();
 
-    const { dates } = useBooking();
+  function toggle(id) {
+    const exists = data.selectedAddons.includes(id);
 
-    return (
+    setData({
+      ...data,
+      selectedAddons: exists
+        ? data.selectedAddons.filter((x) => x !== id)
+        : [...data.selectedAddons, id],
+    });
+  }
 
-        <>
-            <div className="flex flex-col overflow-y-auto mb-28">
+  return (
+    <div>
+      <Stepper current={1} />
+      <div className="flex gap-8 items-start">
+        {/* Left */}
+        <div className="flex-1">
+          <h1 className="text-2xl font-bold text-gray-900 mb-1">Add-ons</h1>
+          <p className="text-gray-500 text-sm mb-6">
+            Enjoy an exceptional stay by adding extras.
+          </p>
 
-                <div className="bg-white shadow-sm py-4 flex justify-center">
-                    <Link to="/">
-                        <img src="assets/logo.png" alt="logo" />
-                    </Link>
-                </div>
-
-                <div className="flex justify-center gap-3 mt-12">
-                    <button className="px-4 py-1 bg-(--primary-color) text-white rounded-md text-md font-medium">
-                        Dates
-                    </button>
-                    <button className="px-4 py-1 bg-(--primary-color) text-white rounded-md text-md font-medium">
-                        Add-ons
-                    </button>
-                    <button className="px-4 py-1 bg-gray-200 text-gray-500 rounded-md text-sm">
-                        Contact
-                    </button>
-                    <button className="px-4 py-1 bg-gray-200 text-gray-500 rounded-md text-sm">
-                        Payment
-                    </button>
-                </div>
-
-                <div className="text-center mt-12">
-                    <h2 className="text-3xl font-bold">Add-ons</h2>
-                </div>
-
-                {/* MAIN CONTENT */}
-                <div className="max-w-6xl mx-auto w-full px-6 mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6">
-
-                    {/* LEFT SIDE */}
-                    <div className="lg:col-span-2 space-y-4">
-
-                        <div className="flex flex-col sm:flex-row items-start justify-between border border-gray-300 p-3 rounded-lg gap-3">
-
-                            <div className="flex flex-col sm:flex-row gap-3 w-full">
-
-                                <img
-                                    src="assets/g-1.jpg"
-                                    alt=""
-                                    className="md:w-62 h-30 w-full rounded object-cover"
-                                />
-
-                                <div className="space-y-2">
-                                    <h2 className="text-md font-semibold leading-snug">
-                                        Inshore or offshore Fishing 26' Yellow fin Hybrid
-                                    </h2>
-
-                                    <p className="text-sm text-gray-700">
-                                        Enjoy a 4–5 hour morning trip, dependent on weather conditions. Captain included.
-                                    </p>
-
-                                    <p className="text-md font-bold text-gray-900">
-                                        $1,200.00{" "}
-                                        <span className="text-sm font-normal text-gray-500">
-                                            (single charge, per stay)
-                                        </span>
-                                    </p>
-                                </div>
-
-                            </div>
-
-                            <button className="w-8 h-8 flex items-center justify-center border border-gray-300 rounded hover:bg-gray-100 self-end sm:self-auto">
-                                <Plus size={16} />
-                            </button>
-                        </div>
-                    </div>
-
-                    {/* RIGHT SIDE - SUMMARY */}
-                    <div className="border border-gray-300 rounded-lg p-5 shadow-sm space-y-3">
-
-                        <h3 className="text-lg font-bold">
-                            Reservation Summary
-                        </h3>
-
-                        <hr className="border-gray-300" />
-
-                        <div className="flex items-center justify-between gap-3 py-1.5">
-                            <div className="flex items-center gap-3">
-                                <img
-                                    src="/assets/g-1.jpg"
-                                    alt="room"
-                                    className="w-14 h-14 rounded object-cover"
-                                />
-                                <p className="text-sm text-gray-600 font-medium">
-                                    Blue Origin Farms
-                                </p>
-                            </div>
-
-                            <button className="text-xs text-gray-600 border px-3 py-1 rounded hover:bg-gray-100">
-                                More Detail
-                            </button>
-                        </div>
-
-                        <hr className="border-gray-300" />
-
-                        <div className="text-sm space-y-2">
-                            <div className="flex flex-col">
-                                <h5 className="font-medium">Date</h5>
-                                <span className="text-gray-400">
-                                    {dates.checkIn} - {dates.checkOut}
-                                </span>
-                            </div>
-                        </div>
-
-                        <hr className="border-gray-300" />
-
-                        <input
-                            type="text"
-                            placeholder="Add a promo code"
-                            className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm outline-none "
+          <div className="space-y-4">
+            {ADDONS.map((addon) => {
+              const selected = data.selectedAddons.includes(addon.id);
+              const exp = expanded[addon.id];
+              return (
+                <div
+                  key={addon.id}
+                  className={`border rounded-xl overflow-hidden transition ${
+                    selected
+                      ? "border-teal-500 ring-1 ring-teal-500"
+                      : "border-gray-200"
+                  }`}
+                >
+                  <div className="flex">
+                    {/* Image */}
+                    <div className="w-44 h-36 flex-shrink-0 bg-gray-100">
+                      {addon.image ? (
+                        <img
+                          src={addon.image}
+                          alt={addon.title}
+                          className="w-full h-full object-cover"
                         />
-
-                        <div className="text-sm space-y-2 pt-1">
-                            <div className="flex justify-between font-medium">
-                                <span>Rental</span>
-                                <span>$0.00</span>
-                            </div>
-
-                            <div className="flex justify-between font-medium">
-                                <span>Fees</span>
-                                <span>$0.00</span>
-                            </div>
-
-                            <hr className="border-gray-300" />
-
-                            <div className="flex justify-between text-lg font-bold">
-                                <span>Total</span>
-                                <span>$0.00</span>
-                            </div>
-
-                            <p className="text-xs text-gray-500">
-                                Tax included
-                            </p>
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center">
+                          <svg
+                            className="w-10 h-10 text-gray-300"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={1}
+                              d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                            />
+                          </svg>
                         </div>
-
+                      )}
                     </div>
+                    {/* Content */}
+                    <div className="flex-1 p-4">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex-1">
+                          <div className="flex items-start justify-between">
+                            <h3 className="text-sm font-semibold text-gray-900 leading-snug pr-2">
+                              {addon.title}
+                            </h3>
+                            <span className="text-sm font-semibold text-gray-900 flex-shrink-0">
+                              $ {addon.price.toLocaleString()}.00
+                            </span>
+                          </div>
+                          <p className="text-xs text-gray-500 mt-1">
+                            {exp
+                              ? addon.description
+                              : `${addon.description.slice(0, 80)}....`}
+                          </p>
+                          <button
+                            onClick={() =>
+                              setExpanded((prev) => ({
+                                ...prev,
+                                [addon.id]: !prev[addon.id],
+                              }))
+                            }
+                            className="text-xs text-teal-700 hover:text-teal-900 mt-1 font-medium"
+                          >
+                            {exp ? "View less" : "View more"}
+                          </button>
+                          <p className="text-xs text-gray-400 mt-2">
+                            $ {addon.price.toLocaleString()}.00 ({addon.label})
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    {/* Add button */}
+                    <div className="flex items-end p-4">
+                      <button
+                        onClick={() => toggleAddon(addon.id)}
+                        className={`w-8 h-8 rounded-lg flex items-center justify-center transition font-bold text-lg
+                            ${
+                              selected
+                                ? "bg-teal-700 text-white hover:bg-red-500"
+                                : "bg-teal-700 text-white hover:bg-teal-800"
+                            }`}
+                      >
+                        {selected ? "−" : "+"}
+                      </button>
+                    </div>
+                  </div>
                 </div>
-            </div>
+              );
+            })}
+          </div>
+        </div>
 
-            <div className="fixed bottom-0 left-0 w-full border-t bg-white border-gray-300 shadow-[0_-10px_20px_rgba(0,0,0,0.1)] p-4 z-50">
-                <div className="max-w-6xl mx-auto flex justify-between">
-                    <Button to="/dates" text="Back" />
-                    <Button to="/details" text="Continue" />
-                </div>
-            </div>
-        </>
-    );
+        {/* Sidebar */}
+        <div className="w-80 flex-shrink-0">
+          <ReservationSummary
+            checkin={data.checkin}
+            checkout={data.checkout}
+            guests={data.guests}
+            selectedAddons={data.selectedAddons}
+            showDates
+          />
+        </div>
+      </div>
+
+      {/* Footer */}
+      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-8 py-4 flex justify-between">
+        <button
+          onClick={onBack}
+          className="flex items-center gap-2 border border-gray-300 text-gray-700 font-medium px-6 py-3 rounded-lg hover:bg-gray-50 transition text-sm"
+        >
+          <svg
+            className="w-4 h-4"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M15 19l-7-7 7-7"
+            />
+          </svg>
+          Return to Dates
+        </button>
+        <button
+          onClick={onNext}
+          className="bg-teal-800 hover:bg-teal-900 text-white font-medium px-10 py-3 rounded-lg transition text-sm"
+        >
+          Continue
+        </button>
+      </div>
+    </div>
+  );
 }

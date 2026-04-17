@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 
 const MONTHS = [
   "January", "February", "March", "April", "May", "June",
@@ -101,6 +102,7 @@ function CalendarMonth({
 }
 
 export default function BookingPanel({ price = 84, maxGuests = 6 }) {
+  const navigateTo = useNavigate();
   const today = new Date(); today.setHours(0, 0, 0, 0);
   // Guest state
   const [adults, setAdults] = useState(1);
@@ -384,7 +386,11 @@ export default function BookingPanel({ price = 84, maxGuests = 6 }) {
 
         {/* Reserve Button */}
         <button
-          onClick={() => { if (!startDate || !endDate) openCal("checkin"); }}
+          onClick={() => { 
+
+            if (!startDate || !endDate) openCal("checkin") 
+              else if(startDate && endDate) navigateTo('/dates');
+           }}
           className="w-full py-3.5 text-white border-none rounded-lg text-base font-semibold cursor-pointer mt-4 tracking-wide bg-gray-800 hover:bg-gray-700 transition-colors"
         >
           {startDate && endDate ? "Reserve" : "Check availability"}
