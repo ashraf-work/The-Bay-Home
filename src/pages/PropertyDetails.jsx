@@ -83,8 +83,8 @@ export default function PropertyDetails() {
                 />
 
                 <div className="grid col-span-5 grid-rows-2 gap-4">
-                  <img src="assets/g-8.jpg" className="w-full h-full" alt="" />
-                  <img src="assets/g-7.jpg" className="w-full h-full" alt="" />
+                  <img src="assets/g-8.jpg" className="w-full " alt="" />
+                  <img src="assets/g-7.jpg" className="w-full " alt="" />
                 </div>
               </div>
 
@@ -277,12 +277,12 @@ export default function PropertyDetails() {
                 <div className="grid col-span-5 grid-rows-2 gap-4">
                   <img
                     src="assets/property-2-detail-2.jpg"
-                    className="w-full h-full"
+                    className="w-full"
                     alt=""
                   />
                   <img
                     src="assets/property-2-detail-3.jpg"
-                    className="w-full h-full"
+                    className="w-full"
                     alt=""
                   />
                 </div>
