@@ -1,108 +1,77 @@
-import { useState, useEffect, useRef } from "react";
-import { Menu, X, Phone, Mail, ChevronDown, Logs } from "lucide-react";
+import { useState } from "react";
+import { X, Phone, Mail, ChevronDown, Logs } from "lucide-react";
 import { Link } from "react-router-dom";
-
 import Button from "./PrimaryBtn";
 
 export default function Header() {
     const [open, setOpen] = useState(false);
-    const [sticky, setSticky] = useState(false);
-    const [langOpen, setLangOpen] = useState(false);
-    const [openDropdown, setOpenDropdown] = useState(null);
     const [mobileDropdown, setMobileDropdown] = useState(null);
-
-    const langRef = useRef(null);
 
     const navLinks = [
         { name: "Home", path: "/" },
-        { name: "Property Details", path: "/propertyDetails" },
-        {
-            name: "Availability",
-            path: "/availability",
-            dropdown: [
-                { name: "Castaway", path: "/availability" },
-                { name: "Unit Seven", path: "/availability" },
-            ],
-        },
+        { name: "Properties", path: "/property" },
+        // {
+        //     name: "Availability",
+        //     path: "/availability",
+        //     dropdown: [
+        //         { name: "Castaway", path: "/availability" },
+        //         { name: "Unit Seven", path: "/availability" },
+        //     ],
+        // },
         { name: "Locations", path: "/location" },
         { name: "Gallery", path: "/gallery" },
         { name: "Price", path: "/price" },
         { name: "Contact", path: "/contact" },
     ];
 
-    // Sticky scroll
-    useEffect(() => {
-        const handleScroll = () => {
-            setSticky(window.scrollY > 50);
-        };
-
-        window.addEventListener("scroll", handleScroll);
-        return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
-
     return (
-        <header className="w-full">
-
-            {/* Top Bar */}
+        <>
+            {/* ─── Top Bar (scrolls away) ─── */}
             <div className="bg-(--primary-color) text-white text-sm">
                 <div className="max-w-7xl mx-auto flex justify-between items-center px-4 py-2">
+                    {/* Left: Contact Info */}
                     <div className="flex items-center gap-6">
-                        <a href="tel:3052656226" className="flex items-center gap-2">
-                            <Phone size={16} />
+                        <a
+                            href="tel:3052656226"
+                            className="flex items-center gap-2 hover:opacity-80 transition-opacity"
+                        >
+                            <Phone size={15} />
                             <span>305.265.6226</span>
                         </a>
-                        <a href="mailto:obregoninsurance@gmail.com" className="flex items-center gap-2">
-                            <Mail size={16} />
-                            <span>@gmail.com</span>
+                        <a
+                            href="mailto:obregoninsurance@gmail.com"
+                            className="flex items-center gap-2 hover:opacity-80 transition-opacity"
+                        >
+                            <Mail size={15} />
+                            <span>obregoninsurance@gmail.com</span>
                         </a>
                     </div>
 
+                    {/* Right: Social Icons */}
                     <div className="hidden md:flex items-center gap-4 text-lg">
-                        <a
-                            href="#"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            <i className="ri-google-fill cursor-pointer"></i>
+                        <a href="#" target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-opacity">
+                            <i className="ri-google-fill"></i>
                         </a>
-                        <a
-                            href="#"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            <i className="ri-facebook-fill cursor-pointer"></i>
+                        <a href="#" target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-opacity">
+                            <i className="ri-facebook-fill"></i>
                         </a>
-
-                        <a
-                            href="#"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            <i className="ri-linkedin-fill cursor-pointer"></i>
+                        <a href="#" target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-opacity">
+                            <i className="ri-linkedin-fill"></i>
                         </a>
                     </div>
                 </div>
             </div>
 
-            {/* NAVBAR */}
-            <div
-                className={`bg-white border-b border-gray-300 transition-all duration-300 z-50 ${sticky
-                    ? "fixed top-0 left-0 w-full shadow-md"
-                    : "relative"
-                    }`}
-            >
-                <div
-                    className={`max-w-7xl mx-auto flex items-center justify-between px-4 transition-all duration-300 ${sticky ? "py-2" : "py-4"
-                        }`}
-                >
+            {/* ─── Sticky Navbar ─── */}
+            <header className="sticky top-0 z-50 w-full bg-white border-b border-gray-200 shadow-sm">
+                <div className="max-w-7xl mx-auto flex items-center justify-between px-4 py-3">
 
                     {/* Logo */}
                     <Link to="/" className="flex items-center">
                         <img
                             src="/assets/logo.png"
-                            alt="logo"
-                            className={`object-contain transition-all duration-300 origin-left ${sticky ? "h-10" : "h-11"
-                                }`}
+                            alt="Logo"
+                            className="h-11 object-contain"
                         />
                     </Link>
 
@@ -111,27 +80,31 @@ export default function Header() {
                         {navLinks.map((link) => (
                             <div key={link.name} className="relative group">
 
-                                {/* Main Link */}
                                 {link.dropdown ? (
                                     <Link
                                         to={link.path}
-                                        className="flex items-center gap-1"
+                                        className="flex items-center gap-1 hover:text-(--primary-color) transition-colors"
                                     >
                                         {link.name}
-                                        <ChevronDown size={16} />
+                                        <ChevronDown size={15} className="group-hover:rotate-180 transition-transform duration-200" />
                                     </Link>
                                 ) : (
-                                    <Link to={link.path}>{link.name}</Link>
+                                    <Link
+                                        to={link.path}
+                                        className="hover:text-(--primary-color) transition-colors"
+                                    >
+                                        {link.name}
+                                    </Link>
                                 )}
 
-                                {/* Dropdown (hover only) */}
+                                {/* Dropdown Menu */}
                                 {link.dropdown && (
-                                    <div className="absolute left-0 top-full mt-1 hidden group-hover:block bg-white shadow-lg rounded-md py-2 w-48 z-50">
+                                    <div className="absolute left-0 top-full mt-2 hidden group-hover:block bg-white shadow-lg rounded-lg py-2 w-44 z-50 border border-gray-100">
                                         {link.dropdown.map((item) => (
                                             <Link
                                                 key={item.name}
                                                 to={item.path}
-                                                className="block px-4 text-sm py-2 hover:bg-gray-100"
+                                                className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-(--primary-color) transition-colors"
                                             >
                                                 {item.name}
                                             </Link>
@@ -142,59 +115,84 @@ export default function Header() {
                         ))}
                     </nav>
 
-                    {/* Right */}
-                    <div className="hidden lg:flex items-center gap-4">
-                        <Button to="/availability" text="Check Availability" />
+                    {/* Desktop CTA Button */}
+                    <div className="hidden lg:flex items-center">
+                        <Button to="/login" text="Login" />
                     </div>
 
-                    {/* Mobile */}
-                    <div className="lg:hidden flex items-center gap-4">
-
-
-                        <button onClick={() => setOpen(true)}>
+                    {/* Mobile Hamburger */}
+                    <div className="lg:hidden">
+                        <button
+                            onClick={() => setOpen(true)}
+                            className="p-1 text-gray-700 hover:text-(--primary-color) transition-colors"
+                            aria-label="Open menu"
+                        >
                             <Logs size={26} />
                         </button>
                     </div>
-
                 </div>
-            </div>
+            </header>
 
-            {/* Sidebar */}
+            {/* ─── Mobile Sidebar ─── */}
             <div
-                className={`fixed top-0 right-0 h-full w-72 bg-white shadow-lg transition-transform duration-300 z-50 ${open ? "translate-x-0" : "translate-x-full"
-                    }`}
+                className={`fixed top-0 right-0 h-full w-72 bg-white shadow-xl transition-transform duration-300 z-50 ${
+                    open ? "translate-x-0" : "translate-x-full"
+                }`}
             >
-                <div className="flex justify-between items-center p-4 border-gray-300 border-b">
-                    <img src="/assets/logo.png" className="w-20" alt="" />
-                    <button onClick={() => setOpen(false)}>
-                        <X />
+                {/* Sidebar Header */}
+                <div className="flex justify-between items-center p-4 border-b border-gray-200">
+                    <img src="/assets/logo.png" className="h-9 object-contain" alt="Logo" />
+                    <button
+                        onClick={() => setOpen(false)}
+                        className="p-1 text-gray-600 hover:text-(--primary-color) transition-colors"
+                        aria-label="Close menu"
+                    >
+                        <X size={22} />
                     </button>
                 </div>
 
-                <div className="flex flex-col gap-4 p-4">
+                {/* Sidebar Links */}
+                <div className="flex flex-col p-4 gap-1 overflow-y-auto h-[calc(100%-65px)]">
                     {navLinks.map((link) => (
-                        <div key={link.name} className="flex flex-col">
-
-                            {/* MAIN LINK */}
+                        <div key={link.name}>
                             <div className="flex items-center justify-between">
                                 <Link
                                     to={link.path}
-                                    onClick={() => setOpen(false)}
-                                    className="py-2"
+                                    onClick={() => !link.dropdown && setOpen(false)}
+                                    className="py-2.5 px-2 text-gray-800 font-medium hover:text-(--primary-color) transition-colors flex-1"
                                 >
                                     {link.name}
                                 </Link>
+
+                                {/* Toggle dropdown arrow for mobile */}
+                                {link.dropdown && (
+                                    <button
+                                        onClick={() =>
+                                            setMobileDropdown(
+                                                mobileDropdown === link.name ? null : link.name
+                                            )
+                                        }
+                                        className="p-2 text-gray-500"
+                                    >
+                                        <ChevronDown
+                                            size={16}
+                                            className={`transition-transform duration-200 ${
+                                                mobileDropdown === link.name ? "rotate-180" : ""
+                                            }`}
+                                        />
+                                    </button>
+                                )}
                             </div>
 
-                            {/* ALWAYS SHOW DROPDOWN (no click) */}
-                            {link.dropdown && (
-                                <div className="pl-4 flex flex-col border-l border-gray-200 ml-2">
+                            {/* Mobile Dropdown */}
+                            {link.dropdown && mobileDropdown === link.name && (
+                                <div className="pl-4 ml-2 border-l-2 border-gray-100 flex flex-col mb-1">
                                     {link.dropdown.map((item) => (
                                         <Link
                                             key={item.name}
                                             to={item.path}
                                             onClick={() => setOpen(false)}
-                                            className="py-2 text-sm text-gray-600"
+                                            className="py-2 px-2 text-sm text-gray-600 hover:text-(--primary-color) transition-colors"
                                         >
                                             {item.name}
                                         </Link>
@@ -204,19 +202,20 @@ export default function Header() {
                         </div>
                     ))}
 
-                    <div onClick={() => setOpen(false)}>
-                        <Button to="/" text="Check Availability" className="text-center" />
+                    {/* Sidebar CTA */}
+                    <div className="mt-4" onClick={() => setOpen(false)}>
+                        <Button to="/login" text="Login" />
                     </div>
                 </div>
             </div>
 
-            {/* Overlay */}
+            {/* ─── Overlay ─── */}
             {open && (
                 <div
                     className="fixed inset-0 bg-black/40 z-40"
                     onClick={() => setOpen(false)}
                 />
             )}
-        </header>
+        </>
     );
 }

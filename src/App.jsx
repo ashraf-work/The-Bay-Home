@@ -12,9 +12,16 @@ import ScrollToTop from "./ScrollToTop";
 
 import Layout from "./Layout";
 
+// auth pages
+import Login from "./pages/auth/Login";
+import ForgotPassword from "./pages/auth/ForgotPassword";
+import Singup from "./pages/auth/Signup";
+import SetNew from "./pages/auth/SetNew";
+
 // Pages
 import Home from "./pages/Home";
 import Contact from "./pages/Contact";
+import Property from "./pages/Property";
 import PropertyDetails from "./pages/PropertyDetails";
 import Location from "./pages/Location";
 import Gallery from "./pages/Gallery";
@@ -43,7 +50,12 @@ function App() {
 
               <Route element={<Layout />}>
                 <Route path="/" element={<Home />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/signup" element={<Singup />} />
+                <Route path="/forgotPassword" element={<ForgotPassword />} />
+                <Route path="/new-password" element={<SetNew />} />
                 <Route path="/propertyDetails" element={<PropertyDetails />} />
+                <Route path="/property" element={<Property />} />
                 <Route path="/location" element={<Location />} />
                 <Route path="/gallery" element={<Gallery />} />
                 <Route path="/Price" element={<Price />} />
