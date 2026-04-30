@@ -213,9 +213,8 @@ export default function BookingPanel({ price = 84, maxGuests = 6 }) {
         {/* Price */}
         <div className="flex items-baseline gap-1.5 mb-5">
           <span className="text-[22px] font-bold text-gray-900">
-            ${price}
+            Check Availability
           </span>
-          <span className="text-sm text-gray-600">/ night</span>
         </div>
 
         {/* Date + Guests Input */}
@@ -343,7 +342,7 @@ export default function BookingPanel({ price = 84, maxGuests = 6 }) {
 
           {/* Calendar Popup (unchanged) */}
           {calOpen && (
-            <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 bg-white border border-gray-200 rounded-2xl p-5 z-[200] shadow-xl w-[660px]">
+            <div className="absolute top-full right-0 mt-2 bg-white border border-gray-200 rounded-2xl p-5 z-[200] shadow-xl w-[660px]">
               <div className="flex gap-7 mb-4">
                 <CalendarMonth
                   year={viewYear} month={viewMonth}

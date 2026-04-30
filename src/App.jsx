@@ -32,6 +32,7 @@ import AddOns from "./pages/steps/AddOns";
 import Steps from "./components/text"
 import Services from "./pages/Services"
 import Details from "./pages/steps/Details";
+import Home2 from "./pages/Home2";
 
 
 function App() {
@@ -52,6 +53,7 @@ function App() {
 
               <Route element={<Layout />}>
                 <Route path="/" element={<Home />} />
+                <Route path="/home" element={<Home2 />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/signup" element={<Singup />} />
                 <Route path="/forgotPassword" element={<ForgotPassword />} />
@@ -61,7 +63,7 @@ function App() {
                 <Route path="/location" element={<Location />} />
                 <Route path="/gallery" element={<Gallery />} />
                 <Route path="/rate" element={<Price />} />
-                <Route path="/avaibility" element={<Availability />} />
+                <Route path="/availability" element={<Availability />} />
                 <Route path="/dates" element={<Dates />} />
                 <Route path="/details" element={<Details />} />
                 <Route path="/addOns" element={<AddOns />} />

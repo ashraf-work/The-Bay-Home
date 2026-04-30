@@ -133,8 +133,8 @@ export default function Header() {
 
           {/* Desktop CTA Button */}
           <div className="hidden lg:flex gap-2 items-center">
-            <Button to="/avaibility" text="Check Avaibility" />
-            <Link to="/login" className="border p-1 flex-shrink-0 rounded-full">
+            <Button to="/availability" text="Check Availability" />
+            <Link to="/login" className="border p-1 shrink-0 rounded-full">
               <User size={24} />
             </Link>
           </div>
@@ -227,7 +227,7 @@ export default function Header() {
 
           {/* Sidebar CTA */}
           <div className="mt-4 flex flex-col gap-4" onClick={() => setOpen(false)}>
-            <Button to="/avaibility" text="Check Avaibility" />
+            <Button to="/availability" text="Check Availability" />
             <Link to="/login" className="border p-1 flex-shrink-0 rounded-full flex gap-2 items-center justify-center">
              Login  <User size={22} />
             </Link>
